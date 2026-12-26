@@ -8,7 +8,7 @@ public sealed class GreenCycleDbContextFactory : IDesignTimeDbContextFactory<Gre
     public GreenCycleDbContext CreateDbContext(string[] args)
     {
         var connectionString =
-            Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+            Environment.GetEnvironmentVariable("ConnectionStrings__Default")
             ?? "Server=localhost,1433;Database=GreenCycle;User Id=sa;Password=Your_password123!;TrustServerCertificate=True;";
 
         var optionsBuilder = new DbContextOptionsBuilder<GreenCycleDbContext>();

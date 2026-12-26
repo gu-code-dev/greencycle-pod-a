@@ -33,7 +33,7 @@ jobs:
           --health-retries 10
 
     env:
-      ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=GreenCycle;User Id=sa;Password=CiOnly_TempPass_123!;TrustServerCertificate=True;"
+      ConnectionStrings__Default: "Server=localhost,1433;Database=GreenCycle;User Id=sa;Password=CiOnly_TempPass_123!;TrustServerCertificate=True;"
 
     steps:
       - uses: actions/checkout@v4
