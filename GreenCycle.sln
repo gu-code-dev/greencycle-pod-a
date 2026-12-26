@@ -31,6 +31,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenCycle.UnitTests", "tes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenCycle.IntegrationTests", "tests\GreenCycle.IntegrationTests\GreenCycle.IntegrationTests.csproj", "{5A54BD8C-FC87-40D2-B886-234D95573B37}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenCycle.DataGen.Tests", "tests\GreenCycle.DataGen.Tests\GreenCycle.DataGen.Tests.csproj", "{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -173,6 +175,18 @@ Global
 		{5A54BD8C-FC87-40D2-B886-234D95573B37}.Release|x64.Build.0 = Release|Any CPU
 		{5A54BD8C-FC87-40D2-B886-234D95573B37}.Release|x86.ActiveCfg = Release|Any CPU
 		{5A54BD8C-FC87-40D2-B886-234D95573B37}.Release|x86.Build.0 = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|x64.Build.0 = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Debug|x86.Build.0 = Debug|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|x64.ActiveCfg = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|x64.Build.0 = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|x86.ActiveCfg = Release|Any CPU
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -189,5 +203,6 @@ Global
 		{E43E7915-877D-4E6B-85FD-00ADF19DA6C5} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 		{8150475E-64F1-48E9-8039-AC4413560CC7} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{5A54BD8C-FC87-40D2-B886-234D95573B37} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{AE1C7C93-DAD3-4BFD-AF43-39FF64BCA24D} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
