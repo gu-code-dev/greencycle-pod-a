@@ -17,6 +17,24 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "CiOnly_TempPass_123!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CiOnly_TempPass_123!' -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=GreenCycle;User Id=sa;Password=CiOnly_TempPass_123!;TrustServerCertificate=True;"
+
     steps:
       - uses: actions/checkout@v4
         with:
