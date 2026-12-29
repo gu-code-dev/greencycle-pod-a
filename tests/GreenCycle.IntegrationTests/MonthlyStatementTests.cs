@@ -1,19 +1,23 @@
 ﻿using System.Data;
 
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 using Xunit;
 
 namespace GreenCycle.IntegrationTests;
 
-public sealed class MonthlyStatementTests
+public sealed class MonthlyStatementTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Fact]
     public async Task Sp_MonthlyStatement_ClosingBalance_Equals_SumOfLedgerEntries()
     {
+        var configuration = factory.Services.GetRequiredService<IConfiguration>();
         var connectionString =
-            Environment.GetEnvironmentVariable("ConnectionStrings__Default")
-            ?? "Server=127.0.0.1,1433;Database=GreenCycle;User Id=sa;Password=ChangeMe_123!;TrustServerCertificate=True;";
+            configuration.GetConnectionString("Default")
+            ?? Environment.GetEnvironmentVariable("ConnectionStrings__Default")
+            ?? throw new InvalidOperationException("No SQL connection string available from ApiFactory or environment.");
 
         var zoneId = Guid.NewGuid();
         var householdId = Guid.NewGuid();
