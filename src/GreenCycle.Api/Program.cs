@@ -1,11 +1,33 @@
+using FluentValidation;
+using FluentValidation.AspNetCore;
+
+using GreenCycle.Application.Pickups;
 using GreenCycle.Infrastructure;
+using GreenCycle.Infrastructure.Persistence;
+using GreenCycle.Infrastructure.Pickups;
+
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
+builder.Services.AddProblemDetails();
+builder.Services.AddSingleton(TimeProvider.System);
 
+// Prefer your Infrastructure extension method if it exists, e.g.:
 builder.Services.AddInfrastructure(builder.Configuration);
+// Otherwise register DbContext explicitly:
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("Connection string 'Default' is missing.");
+
+builder.Services.AddDbContext<GreenCycleDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<IPickupService, PickupService>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreatePickupRequestValidator>();
+builder.Services.AddFluentValidationAutoValidation();
 
 var app = builder.Build();
 
