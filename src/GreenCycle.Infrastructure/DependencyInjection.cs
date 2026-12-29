@@ -1,3 +1,4 @@
+using GreenCycle.Application.Rewards;
 using GreenCycle.Infrastructure.Persistence;
 
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +18,8 @@ public static class DependencyInjection
 
         services.AddDbContext<GreenCycleDbContext>(options =>
             options.UseSqlServer(connectionString));
-
+        services.AddScoped<IRedemptionStore, RedemptionStore>();
+        services.AddScoped<RedeemService>();
         return services;
     }
 }
