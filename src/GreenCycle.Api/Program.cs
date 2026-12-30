@@ -1,4 +1,10 @@
+using FluentValidation;
+
+using GreenCycle.Api;
+using GreenCycle.Application.Pickups;
 using GreenCycle.Infrastructure;
+using GreenCycle.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -7,7 +13,15 @@ builder.Services.AddHealthChecks();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IPickupService, PickupService>();
+builder.Services.AddScoped<IValidator<CreatePickupRequest>, CreatePickupValidator>();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<BookingExceptionHandler>();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
