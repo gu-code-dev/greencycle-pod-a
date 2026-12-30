@@ -59,6 +59,16 @@ public sealed class PickupRequest : Entity<Guid>
         Raise(new PickupBooked(Id, HouseholdId, collector.Id, ZoneId, PickupDate, Window, nowUtc ?? DateTimeOffset.UtcNow));
     }
 
+    public void Reschedule(Guid collectorId, DateOnly pickupDate, TimeWindow window)
+    {
+        if (Status != PickupStatus.Booked)
+            throw new InvalidOperationException($"Cannot reschedule pickup in status {Status}.");
+
+        CollectorId = collectorId;
+        PickupDate = pickupDate;
+        Window = window;
+    }
+
     public void Complete(Household household, Collector? collector = null, DateTimeOffset? nowUtc = null)
     {
         ArgumentNullException.ThrowIfNull(household);
