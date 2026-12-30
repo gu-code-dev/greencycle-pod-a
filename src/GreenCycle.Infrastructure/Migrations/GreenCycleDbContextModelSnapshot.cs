@@ -272,6 +272,8 @@ namespace GreenCycle.Infrastructure.Migrations
 
                     b.HasIndex("HouseholdId", "CreatedAtUtc");
 
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("HouseholdId", "CreatedAtUtc"), new[] { "SignedPoints" });
+
                     b.ToTable("LedgerEntries", null, t =>
                         {
                             t.HasCheckConstraint("CK_LedgerEntries_SignedPoints_NonZero", "[SignedPoints] <> 0");
