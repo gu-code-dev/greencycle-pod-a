@@ -28,6 +28,7 @@ public sealed class LedgerEntryConfiguration : IEntityTypeConfiguration<LedgerEn
             .HasForeignKey(x => x.HouseholdId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasIndex(x => new { x.HouseholdId, x.CreatedAtUtc });
+        b.HasIndex(x => new { x.HouseholdId, x.CreatedAtUtc })
+            .IncludeProperties(x => x.SignedPoints);
     }
 }

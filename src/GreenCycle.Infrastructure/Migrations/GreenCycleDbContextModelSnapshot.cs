@@ -18,7 +18,7 @@ namespace GreenCycle.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.16")
+                .HasAnnotation("ProductVersion", "10.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -271,6 +271,8 @@ namespace GreenCycle.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("HouseholdId", "CreatedAtUtc");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("HouseholdId", "CreatedAtUtc"), new[] { "SignedPoints" });
 
                     b.ToTable("LedgerEntries", null, t =>
                         {
